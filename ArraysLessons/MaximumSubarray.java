@@ -1,3 +1,4 @@
+package ArraysLessons;
 import java.util.*;
 
 // Pattern: Kadane's Algorithm (Running Subarray Sum) | Time: O(N) | Space: O(1)

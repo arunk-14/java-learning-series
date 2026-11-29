@@ -1,3 +1,4 @@
+package ArraysLessons;
 /* Defining an array
 type[] arrayName = new type[size];
      or

@@ -1,3 +1,4 @@
+package ArraysLessons;
 import java.util.*;
 
 // Pattern: Two Pointers (In-Place Read/Write) | Time: O(N) | Space: O(1)
