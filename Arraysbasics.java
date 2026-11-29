@@ -5,7 +5,7 @@ type arrayName[] = new type[size];
 */ 
  import java.util.*;
 
- public class Arrays {
+ public class Arraysbasics {
     public static void main(String args[]){
         System.out.println("Marks array with predefined values");
         // int marks[] = {90, 91, 950}; or
