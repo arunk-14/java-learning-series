@@ -26,8 +26,6 @@ public class RotateImage {
                 right --;
             }
         }
-        
-        // 2. Reverse each row using left/right two pointers
     }
 
     public static void main(String[] args) {
