@@ -22,8 +22,6 @@ A structured, pattern-driven archive of Data Structures and Algorithms (DSA) imp
 
 ## Study Roadmap
 
-## Study Roadmap
-
 [![Java DSA Study Roadmap](./assets/roadmap.png)](https://arunk-14.github.io/java-learning-series/)
 
 > **[🚀 Open Interactive Roadmap Dashboard →](https://arunk-14.github.io/java-learning-series/)** *(Click nodes & check off problems live)*
