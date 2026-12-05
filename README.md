@@ -9,18 +9,24 @@ A structured, pattern-driven archive of Data Structures and Algorithms (DSA) imp
 ```text
 ├── assets/
 │   └── roadmap.png          # Visual DSA roadmap banner
+├── docs/
+│   └── index.html           # Interactive GitHub Pages roadmap dashboard
 ├── StringsLessons/          # String fundamentals, two-pointer scans, and ASCII frequency maps (8 files)
 ├── ArraysLessons/           # 1D/2D arrays, Kadane's algorithm, greedy scans, and matrix transforms (11 files)
 ├── SlidingWindowLessons/    # Fixed-size sliding window patterns and frequency-tracked windows (5 files)
 ├── PATTERNS.md              # Reusable Java templates & complexity cheat sheet
-└── README.md                # Repository index & interactive milestone tracker
+└── README.md                # Repository index & milestone tracker
 ```
 
 ---
 
 ## Study Roadmap
 
-[![Java DSA Study Roadmap](./assets/roadmap.png)](https://<your-github-username>.github.io/<your-repo-name>/)
+## Study Roadmap
+
+[![Java DSA Study Roadmap](./assets/roadmap.png)](https://arunk-14.github.io/java-learning-series/)
+
+> **[🚀 Open Interactive Roadmap Dashboard →](https://arunk-14.github.io/java-learning-series/)** *(Click nodes & check off problems live)*
 
 - [x] **Strings & Frequency** (`StringsLessons` — 8 files)
 - [x] **1D/2D Arrays & Two Pointers** (`ArraysLessons` — 11 files)
