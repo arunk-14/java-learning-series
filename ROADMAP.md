@@ -1,5 +1,7 @@
 # DSA Study Roadmap
 
+![Java DSA Study Roadmap](./assets/roadmap.png)
+
 ## Completed Modules (24 / 24 Logged)
 
 - [x] **Strings & Character Frequency** (`StringsLessons` — 8 files)
