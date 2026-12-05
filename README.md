@@ -7,12 +7,29 @@ A structured, pattern-driven archive of Data Structures and Algorithms (DSA) imp
 ## Repository Structure
 
 ```text
+├── assets/
+│   └── roadmap.png          # Visual DSA roadmap banner
 ├── StringsLessons/          # String fundamentals, two-pointer scans, and ASCII frequency maps (8 files)
 ├── ArraysLessons/           # 1D/2D arrays, Kadane's algorithm, greedy scans, and matrix transforms (11 files)
 ├── SlidingWindowLessons/    # Fixed-size sliding window patterns and frequency-tracked windows (5 files)
 ├── PATTERNS.md              # Reusable Java templates & complexity cheat sheet
-└── ROADMAP.md               # Progress tracker & upcoming pattern milestones
+└── README.md                # Repository index & interactive milestone tracker
 ```
+
+---
+
+## Study Roadmap
+
+![Java DSA Study Roadmap](./assets/roadmap.png)
+
+> *Track progress directly below using GitHub's interactive checkboxes (or link the image above to your GitHub Pages `docs/index.html` dashboard):*
+
+- [x] **Strings & Frequency** (`StringsLessons` — 8 files)
+- [x] **1D/2D Arrays & Two Pointers** (`ArraysLessons` — 11 files)
+- [x] **Fixed Sliding Window** (`SlidingWindowLessons` — 5 files)
+- [ ] **Phase 1: Variable Sliding Window** (`SlidingWindowLessons` — LC 3, 1004, 209, 424, 76)
+- [ ] **Phase 2: Hashing & Prefix Sums** (`HashingLessons` — LC 1, 49, 238, 560, 128)
+- [ ] **Phase 3: Binary Search & Stack** (`BinarySearchLessons` / `StackLessons` — LC 704, 33, 875, 20, 739)
 
 ---
 

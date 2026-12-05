@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java DSA Study Roadmap</title>
+  <style>
+    :root {
+      --bg: #070d14;
+      --grid: rgba(56, 189, 248, 0.045);
+      --card: rgba(13, 23, 34, 0.88);
+      --border: rgba(56, 189, 248, 0.25);
+      --done: #10b981;
+      --done-glow: rgba(16, 185, 129, 0.35);
+      --next: #22d3ee;
+      --next-glow: rgba(34, 211, 238, 0.3);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 36px 24px 60px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #a5f3fc;
+      text-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .stats-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 180px;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--done), var(--next));
+      transition: width 0.35s ease;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .reset-btn:hover { color: #fff; border-color: var(--next); }
+
+    /* Horizontal Flowchart Track */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(180px, 1fr));
+      gap: 18px;
+      overflow-x: auto;
+      padding: 24px 6px 28px;
+      position: relative;
+    }
+
+    .node {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .node:hover { transform: translateY(-4px); }
+
+    .node.completed {
+      border-color: var(--done);
+      box-shadow: 0 0 22px var(--done-glow);
+    }
+
+    .node.active {
+      border-color: var(--next);
+      box-shadow: 0 0 24px var(--next-glow);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .node.completed .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .node:not(.completed) .badge {
+      background: rgba(34, 211, 238, 0.12);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      border: 1.5px solid currentColor;
+    }
+
+    .node.completed .icon-box {
+      color: var(--done);
+      background: rgba(16, 185, 129, 0.12);
+      box-shadow: 0 0 14px var(--done-glow);
+    }
+
+    .node:not(.completed) .icon-box {
+      color: var(--next);
+      background: rgba(34, 211, 238, 0.1);
+      box-shadow: 0 0 14px var(--next-glow);
+    }
+
+    .node-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .node-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      margin-top: auto;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+    }
+
+    /* Interactive Checklist Drawer */
+    .drawer {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .drawer-header h2 { font-size: 1.15rem; color: #a5f3fc; }
+
+    .toggle-all-btn {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--done);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .toggle-all-btn:hover { background: rgba(16, 185, 129, 0.28); }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .task-item:hover { border-color: var(--next); }
+    .task-item.checked {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .task-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--done);
+      cursor: pointer;
+    }
+
+    .task-label { font-size: 0.9rem; flex: 1; }
+    .task-item.checked .task-label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-link {
+      color: var(--next);
+      text-decoration: none;
+      font-size: 0.78rem;
+    }
+    .task-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Java DSA Study Roadmap</h1>
+      <div class="stats-bar">
+        <span id="progress-text">0 / 39 Completed</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <button class="reset-btn" onclick="resetProgress()">Reset</button>
+      </div>
+    </header>
+
+    <section class="pipeline" id="pipeline"></section>
+    <section class="drawer" id="drawer"></section>
+  </div>
+
+  <script>
+    const ROADMAP = [
+      {
+        id: "strings",
+        title: "Strings & Frequency",
+        tag: "StringsLessons",
+        tasks: [
+          { id: "s1", name: "StringsBasics.java — Fundamentals", done: true },
+          { id: "s2", name: "StringBuilderBasics.java — Mutable Buffers", done: true },
+          { id: "s3", name: "LC 387 — First Unique Character", url: "https://leetcode.com/problems/first-unique-character-in-a-string/", done: true },
+          { id: "s4", name: "LC 14 — Longest Common Prefix", url: "https://leetcode.com/problems/longest-common-prefix/", done: true },
+          { id: "s5", name: "LC 125 — Valid Palindrome", url: "https://leetcode.com/problems/valid-palindrome/", done: true },
+          { id: "s6", name: "LC 344 — Reverse String", url: "https://leetcode.com/problems/reverse-string/", done: true },
+          { id: "s7", name: "LC 151 — Reverse Words in a String", url: "https://leetcode.com/problems/reverse-words-in-a-string/", done: true },
+          { id: "s8", name: "LC 242 — Valid Anagram", url: "https://leetcode.com/problems/valid-anagram/", done: true }
+        ]
+      },
+      {
+        id: "arrays",
+        title: "1D/2D Arrays & Two Pointers",
+        tag: "ArraysLessons",
+        tasks: [
+          { id: "a1", name: "Arraysbasics.java — 1D Fundamentals", done: true },
+          { id: "a2", name: "ArraySearch.java — Linear Search", done: true },
+          { id: "a3", name: "ArraysTwoDimensionBasica.java — 2D Traversal", done: true },
+          { id: "a4", name: "LC 1572 — Matrix Diagonal Sum", url: "https://leetcode.com/problems/matrix-diagonal-sum/", done: true },
+          { id: "a5", name: "LC 53 — Maximum Subarray (Kadane's)", url: "https://leetcode.com/problems/maximum-subarray/", done: true },
+          { id: "a6", name: "LC 121 — Best Time to Buy & Sell Stock", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", done: true },
+          { id: "a7", name: "LC 283 — Move Zeroes", url: "https://leetcode.com/problems/move-zeroes/", done: true },
+          { id: "a8", name: "LC 26 — Remove Duplicates from Sorted Array", url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/", done: true },
+          { id: "a9", name: "LC 1672 — Richest Customer Wealth", url: "https://leetcode.com/problems/richest-customer-wealth/", done: true },
+          { id: "a10", name: "LC 48 — Rotate Image", url: "https://leetcode.com/problems/rotate-image/", done: true },
+          { id: "a11", name: "LC 867 — Transpose Matrix", url: "https://leetcode.com/problems/transpose-matrix/", done: true }
+        ]
+      },
+      {
+        id: "fixed-sw",
+        title: "Fixed Sliding Window",
+        tag: "SlidingWindowLessons",
+        tasks: [
+          { id: "f1", name: "LC 438 — Find All Anagrams in a String", url: "https://leetcode.com/problems/find-all-anagrams-in-a-string/", done: true },
+          { id: "f2", name: "LC 643 — Maximum Average Subarray I", url: "https://leetcode.com/problems/maximum-average-subarray-i/", done: true },
+          { id: "f3", name: "LC 567 — Permutation in String", url: "https://leetcode.com/problems/permutation-in-string/", done: true },
+          { id: "f4", name: "LC 2379 — Minimum Recolors for K Black Blocks", url: "https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/", done: true },
+          { id: "f5", name: "LC 1456 — Max Vowels in Substring of Length K", url: "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/", done: true }
+        ]
+      },
+      {
+        id: "var-sw",
+        title: "Phase 1: Variable Sliding Window",
+        tag: "SlidingWindowLessons",
+        tasks: [
+          { id: "v1", name: "LC 3 — Longest Substring Without Repeating Chars", url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/", done: false },
+          { id: "v2", name: "LC 1004 — Max Consecutive Ones III", url: "https://leetcode.com/problems/max-consecutive-ones-iii/", done: false },
+          { id: "v3", name: "LC 209 — Minimum Size Subarray Sum", url: "https://leetcode.com/problems/minimum-size-subarray-sum/", done: false },
+          { id: "v4", name: "LC 424 — Longest Repeating Character Replacement", url: "https://leetcode.com/problems/longest-repeating-character-replacement/", done: false },
+          { id: "v5", name: "LC 76 — Minimum Window Substring", url: "https://leetcode.com/problems/minimum-window-substring/", done: false }
+        ]
+      },
+      {
+        id: "hashing",
+        title: "Phase 2: Hashing & Prefix Sums",
+        tag: "HashingLessons",
+        tasks: [
+          { id: "h1", name: "LC 1 — Two Sum", url: "https://leetcode.com/problems/two-sum/", done: false },
+          { id: "h2", name: "LC 49 — Group Anagrams", url: "https://leetcode.com/problems/group-anagrams/", done: false },
+          { id: "h3", name: "LC 238 — Product of Array Except Self", url: "https://leetcode.com/problems/product-of-array-except-self/", done: false },
+          { id: "h4", name: "LC 560 — Subarray Sum Equals K", url: "https://leetcode.com/problems/subarray-sum-equals-k/", done: false },
+          { id: "h5", name: "LC 128 — Longest Consecutive Sequence", url: "https://leetcode.com/problems/longest-consecutive-sequence/", done: false }
+        ]
+      },
+      {
+        id: "bs-stack",
+        title: "Phase 3: Binary Search & Stack",
+        tag: "BinarySearch & Stack",
+        tasks: [
+          { id: "b1", name: "LC 704 — Binary Search", url: "https://leetcode.com/problems/binary-search/", done: false },
+          { id: "b2", name: "LC 33 — Search in Rotated Sorted Array", url: "https://leetcode.com/problems/search-in-rotated-sorted-array/", done: false },
+          { id: "b3", name: "LC 875 — Koko Eating Bananas", url: "https://leetcode.com/problems/koko-eating-bananas/", done: false },
+          { id: "b4", name: "LC 20 — Valid Parentheses", url: "https://leetcode.com/problems/valid-parentheses/", done: false },
+          { id: "b5", name: "LC 739 — Daily Temperatures", url: "https://leetcode.com/problems/daily-temperatures/", done: false }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "java_dsa_roadmap_v1";
+    let savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let activeModuleId = "var-sw";
+
+    function isTaskDone(task) {
+      return savedState[task.id] !== undefined ? savedState[task.id] : task.done;
+    }
+
+    function toggleTask(taskId, currentVal) {
+      savedState[taskId] = !currentVal;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      render();
+    }
+
+    function toggleModule(mod) {
+      const allDone = mod.tasks.every(isTaskDone);
+      mod.tasks.forEach(t => { savedState[t.id] = !allDone; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      render();
+    }
+
+    function resetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      savedState = {};
+      render();
+    }
+
+    function render() {
+      let totalTasks = 0, doneTasks = 0;
+      const pipeline = document.getElementById("pipeline");
+      pipeline.innerHTML = "";
+
+      ROADMAP.forEach(mod => {
+        const modDoneCount = mod.tasks.filter(isTaskDone).length;
+        const modComplete = modDoneCount === mod.tasks.length;
+        totalTasks += mod.tasks.length;
+        doneTasks += modDoneCount;
+
+        const card = document.createElement("div");
+        card.className = `node ${modComplete ? "completed" : ""} ${mod.id === activeModuleId ? "active" : ""}`;
+        card.onclick = () => { activeModuleId = mod.id; render(); };
+        card.innerHTML = `
+          <span class="badge">${modComplete ? "Completed" : "Up Next"}</span>
+          <div class="icon-box">${modComplete ? "✓" : "◎"}</div>
+          <div class="node-title">${mod.title}</div>
+          <div class="node-sub">${modDoneCount} /${mod.tasks.length} Solved</div>
+          <div class="tag">${mod.tag}</div>
+        `;
+        pipeline.appendChild(card);
+      });
+
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+      document.getElementById("progress-text").textContent = `${doneTasks} /${totalTasks} Completed (${pct}\%)`; document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const activeMod = ROADMAP.find(m => m.id === activeModuleId);
+      const allDone = activeMod.tasks.every(isTaskDone);
+      const drawer = document.getElementById("drawer");
+      drawer.innerHTML = `
+        <div class="drawer-header">
+          <h2>${activeMod.title} — Problem Checklist</h2>
+          <button class="toggle-all-btn" id="toggle-all">
+            ${allDone ? "Unmark All" : "Mark Module Complete"}
+          </button>
+        </div>
+        <div class="task-grid" id="task-grid"></div>
+      `;
+      document.getElementById("toggle-all").onclick = () => toggleModule(activeMod);
+
+      const grid = document.getElementById("task-grid");
+      activeMod.tasks.forEach(task => {
+        const checked = isTaskDone(task);
+        const item = document.createElement("label");
+        item.className = `task-item ${checked ? "checked" : ""}`;
+        item.innerHTML = `
+          <input type="checkbox" ${checked ? "checked" : ""} />
+          <span class="task-label">${task.name}</span>${task.url ? `<a class="task-link" href="${task.url}" target="_blank" onclick="event.stopPropagation()">LC ↗</a>` : ""}
+        `;
+        item.querySelector("input").onchange = () => toggleTask(task.id, checked);
+        grid.appendChild(item);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
