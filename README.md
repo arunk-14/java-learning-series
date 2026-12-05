@@ -20,9 +20,7 @@ A structured, pattern-driven archive of Data Structures and Algorithms (DSA) imp
 
 ## Study Roadmap
 
-![Java DSA Study Roadmap](./assets/roadmap.png)
-
-> *Track progress directly below using GitHub's interactive checkboxes (or link the image above to your GitHub Pages `docs/index.html` dashboard):*
+[![Java DSA Study Roadmap](./assets/roadmap.png)](https://<your-github-username>.github.io/<your-repo-name>/)
 
 - [x] **Strings & Frequency** (`StringsLessons` — 8 files)
 - [x] **1D/2D Arrays & Two Pointers** (`ArraysLessons` — 11 files)
